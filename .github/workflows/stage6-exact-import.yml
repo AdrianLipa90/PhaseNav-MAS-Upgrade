@@ -36,7 +36,7 @@ jobs:
           import shutil
           import zipfile
 
-          expected_parts = 2
+          expected_parts = 8
           expected_sha256 = "b8630017970de810fdddc7d6e76392dff4ceddd707632faa2e16d7958c053581"
           expected_files = 374
           expected_bytes = 3057799
@@ -68,7 +68,7 @@ jobs:
                   if path.is_absolute() or ".." in path.parts:
                       raise SystemExit(f"Unsafe archive path: {info.filename}")
               zf.extractall(extract_root)
-              for info in files:
+              for info in zf.infolist():
                   mode = (info.external_attr >> 16) & 0o777
                   target = extract_root / info.filename
                   if mode:
