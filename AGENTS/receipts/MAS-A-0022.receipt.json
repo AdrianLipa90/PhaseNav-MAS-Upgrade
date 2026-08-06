@@ -1,0 +1,29 @@
+{
+  "receipt_id": "MAS-A-0022.receipt",
+  "action_id": "MAS-A-0022",
+  "timestamp_utc": "2026-08-06T08:30:00Z",
+  "checks": [
+    {
+      "name": "canonical_pytest",
+      "status": "PASS",
+      "evidence": "98 passed, 0 failed, one expected silent-audio warning."
+    },
+    {
+      "name": "mas_pytest",
+      "status": "FAIL",
+      "evidence": "73 passed, 16 failed."
+    },
+    {
+      "name": "mas_coverage",
+      "status": "PASS",
+      "evidence": "91 percent statement coverage recorded; coverage does not override functional failures."
+    },
+    {
+      "name": "stage4_verdict",
+      "status": "PASS",
+      "evidence": "Testing process completed honestly with verdict FAIL; Stage 5 blocked."
+    }
+  ],
+  "verdict": "FAIL",
+  "notes": "Stage 4 functional candidate failed. No commit, push, PR, or merge."
+}
