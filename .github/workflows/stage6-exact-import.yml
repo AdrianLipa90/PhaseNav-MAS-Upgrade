@@ -36,7 +36,7 @@ jobs:
           import shutil
           import zipfile
 
-          expected_parts = 32
+          expected_parts = 2
           expected_sha256 = "b8630017970de810fdddc7d6e76392dff4ceddd707632faa2e16d7958c053581"
           expected_files = 374
           expected_bytes = 3057799
