@@ -1,0 +1,187 @@
+name: Stage 6 PhaseNav materialisation
+
+on:
+  push:
+    branches:
+      - release/mas-v0.1.0-stage5-pass
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: stage6-phasenav-materialisation
+  cancel-in-progress: false
+
+jobs:
+  materialise:
+    if: github.ref_name == 'release/mas-v0.1.0-stage5-pass'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Materialise verified PhaseNav tree
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TARGET_BRANCH: release/mas-v0.1.0-stage5-pass
+          ISSUE_NUMBER: '2'
+          BASE_COMMIT: 1495a50a6f8b0ecd8e6da0016f0211c75320fce0
+          EXPECTED_ARCHIVE_SHA256: a7ea7e784aff262c7caea6064369f7eeb9d61111e6d651677b7a824ff84a244f
+          EXPECTED_TREE_SHA1: 65dc82776b5db4856492c6908ecfc1b1f5fc9368
+        run: |
+          import base64
+          import hashlib
+          import io
+          import json
+          import os
+          import re
+          import sys
+          import tarfile
+          import urllib.error
+          import urllib.request
+
+          token = os.environ['GH_TOKEN']
+          repository = os.environ['REPOSITORY']
+          target_branch = os.environ['TARGET_BRANCH']
+          issue_number = int(os.environ['ISSUE_NUMBER'])
+          base_commit = os.environ['BASE_COMMIT']
+          expected_archive = os.environ['EXPECTED_ARCHIVE_SHA256']
+          expected_tree = os.environ['EXPECTED_TREE_SHA1']
+          api = 'https://api.github.com'
+
+          def request(method, path, payload=None):
+              data = None if payload is None else json.dumps(payload).encode('utf-8')
+              req = urllib.request.Request(
+                  api + path,
+                  data=data,
+                  method=method,
+                  headers={
+                      'Authorization': f'Bearer {token}',
+                      'Accept': 'application/vnd.github+json',
+                      'X-GitHub-Api-Version': '2022-11-28',
+                      'User-Agent': 'PhaseNav-Stage6-Materialiser',
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as response:
+                      raw = response.read()
+                      return None if not raw else json.loads(raw.decode('utf-8'))
+              except urllib.error.HTTPError as exc:
+                  detail = exc.read().decode('utf-8', errors='replace')
+                  raise RuntimeError(f'GitHub API {method} {path} failed: {exc.code} {detail}') from exc
+
+          comments = []
+          page = 1
+          while True:
+              batch = request('GET', f'/repos/{repository}/issues/{issue_number}/comments?per_page=100&page={page}')
+              comments.extend(batch)
+              if len(batch) < 100:
+                  break
+              page += 1
+
+          pattern = re.compile(
+              r'(?ms)^CHUNK\s+(\d{3})/(\d{3})\s+SHA256=([0-9a-f]{64})\s*\n'
+              r'([A-Za-z0-9+/=\r\n]+?)(?=^CHUNK\s+\d{3}/\d{3}\s+SHA256=|\Z)'
+          )
+          candidates = {}
+          declared_total = None
+          for comment in comments:
+              body = comment.get('body') or ''
+              for index_text, total_text, declared_hash, encoded in pattern.findall(body):
+                  index = int(index_text)
+                  total = int(total_text)
+                  if declared_total is None or total > declared_total:
+                      declared_total = total
+                  if total != declared_total:
+                      continue
+                  compact = ''.join(encoded.split())
+                  actual_hash = hashlib.sha256(compact.encode('ascii')).hexdigest()
+                  if actual_hash != declared_hash:
+                      raise RuntimeError(f'chunk {index:03d} hash mismatch: {actual_hash} != {declared_hash}')
+                  previous = candidates.get(index)
+                  if previous is not None and previous != compact:
+                      raise RuntimeError(f'conflicting duplicate chunk {index:03d}')
+                  candidates[index] = compact
+
+          if declared_total is None:
+              raise RuntimeError('no PhaseNav payload chunks found')
+          expected_indices = set(range(1, declared_total + 1))
+          if set(candidates) != expected_indices:
+              missing = sorted(expected_indices - set(candidates))
+              extra = sorted(set(candidates) - expected_indices)
+              raise RuntimeError(f'incomplete payload: missing={missing}, extra={extra}')
+
+          encoded_archive = ''.join(candidates[index] for index in range(1, declared_total + 1))
+          archive = base64.b64decode(encoded_archive, validate=True)
+          archive_hash = hashlib.sha256(archive).hexdigest()
+          if archive_hash != expected_archive:
+              raise RuntimeError(f'archive hash mismatch: {archive_hash} != {expected_archive}')
+
+          files = []
+          with tarfile.open(fileobj=io.BytesIO(archive), mode='r:xz') as tar:
+              for member in tar.getmembers():
+                  name = member.name.replace('\\', '/')
+                  parts = [part for part in name.split('/') if part not in ('', '.')]
+                  if name.startswith('/') or '..' in parts:
+                      raise RuntimeError(f'unsafe archive path: {member.name!r}')
+                  if member.isdir():
+                      continue
+                  if not member.isfile():
+                      raise RuntimeError(f'unsupported archive member: {member.name!r}')
+                  stream = tar.extractfile(member)
+                  if stream is None:
+                      raise RuntimeError(f'unreadable archive member: {member.name!r}')
+                  files.append(('/'.join(parts), stream.read(), member.mode))
+
+          if len(files) != 372:
+              raise RuntimeError(f'file count mismatch: {len(files)} != 372')
+          if len({path for path, _, _ in files}) != len(files):
+              raise RuntimeError('duplicate archive paths')
+
+          blob_entries = []
+          for path, content, mode_bits in files:
+              blob = request('POST', f'/repos/{repository}/git/blobs', {
+                  'content': base64.b64encode(content).decode('ascii'),
+                  'encoding': 'base64',
+              })
+              mode = '100755' if mode_bits & 0o111 else '100644'
+              blob_entries.append({'path': path, 'mode': mode, 'type': 'blob', 'sha': blob['sha']})
+
+          candidate_sets = [blob_entries]
+          roots = {entry['path'].split('/', 1)[0] for entry in blob_entries if '/' in entry['path']}
+          if len(roots) == 1 and all('/' in entry['path'] for entry in blob_entries):
+              root = next(iter(roots)) + '/'
+              candidate_sets.append([
+                  {**entry, 'path': entry['path'][len(root):]}
+                  for entry in blob_entries
+              ])
+
+          matched_tree = None
+          for entries in candidate_sets:
+              tree = request('POST', f'/repos/{repository}/git/trees', {'tree': entries})
+              if tree['sha'] == expected_tree:
+                  matched_tree = tree['sha']
+                  break
+          if matched_tree is None:
+              raise RuntimeError('materialised Git tree does not match expected SHA-1')
+
+          commit = request('POST', f'/repos/{repository}/git/commits', {
+              'message': 'feat(stage6): materialise verified PhaseNav MAS v0.1.0 candidate',
+              'tree': matched_tree,
+              'parents': [base_commit],
+          })
+          request('PATCH', f'/repos/{repository}/git/refs/heads/{target_branch}', {
+              'sha': commit['sha'],
+              'force': True,
+          })
+          print(json.dumps({
+              'status': 'PASS',
+              'chunks': declared_total,
+              'files': len(files),
+              'archive_sha256': archive_hash,
+              'tree_sha1': matched_tree,
+              'commit_sha': commit['sha'],
+              'parent_sha': base_commit,
+              'branch': target_branch,
+          }, sort_keys=True))
