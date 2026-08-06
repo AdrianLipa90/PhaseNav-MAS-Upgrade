@@ -1,0 +1,32 @@
+{
+  "schema": "PHASENAV_GITHUB_PUBLICATION_ACTION_PACKET_v1",
+  "action_id": "phasenav-agents-v4-github-publication",
+  "authority_source": {
+    "kind": "USER_INSTRUCTION",
+    "reference": "current conversation: continue PhaseNav-only debt repayment",
+    "authorization_scope": [
+      "PHASENAV_ONLY",
+      "ISOLATED_BRANCH_WRITE"
+    ],
+    "explicitly_forbidden": [
+      "MAIN_BRANCH_WRITE",
+      "BASH"
+    ]
+  },
+  "checkpoint_binding": {
+    "repository": "AdrianLipa90/PhaseNav-MAS-Upgrade",
+    "branch": "phasenav/agents-foundation-v4-correction",
+    "commit": "8925a3512cacc7be2bc984271ab0a718ab3e4d93"
+  },
+  "published_paths": [
+    "AGENTS/schemas/action-packet.schema.json",
+    "AGENTS/schemas/validation-receipt.schema.json",
+    "AGENTS/receipts/PHASENAV-AUTH-EPISTEMIC-CORRECTION-v1.receipt.json",
+    "AGENTS/handoffs/PHASENAV_AGENT_FOUNDATION_HANDOFF_V4_ZERO_OPEN_ERRORS.json"
+  ],
+  "full_repair_v4_tree_status": "NOT_YET_PUBLISHED",
+  "requested_operations": [
+    "BIND_CORRECTION_TO_GITHUB_COMMIT",
+    "CREATE_CHECKPOINT_2B_BRANCH"
+  ]
+}
