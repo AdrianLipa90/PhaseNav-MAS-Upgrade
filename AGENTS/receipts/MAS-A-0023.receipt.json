@@ -1,0 +1,29 @@
+{
+  "receipt_id": "MAS-A-0023.receipt",
+  "action_id": "MAS-A-0023",
+  "timestamp_utc": "2026-08-06T08:31:00Z",
+  "checks": [
+    {
+      "name": "failure_count",
+      "status": "PASS",
+      "evidence": "16 failing tests mapped to 10 distinct findings."
+    },
+    {
+      "name": "critical_finding",
+      "status": "PASS",
+      "evidence": "S4-F-001: memory changes survive ledger append failure; atomicity violated."
+    },
+    {
+      "name": "replay_findings",
+      "status": "PASS",
+      "evidence": "Clock injection, ledger timestamps, and import-cache state cause replay divergence."
+    },
+    {
+      "name": "security_findings",
+      "status": "PASS",
+      "evidence": "Authorisation conditions, capability context binding, and MCP requirement validation incomplete."
+    }
+  ],
+  "verdict": "PASS",
+  "notes": "Failure classification complete; corrective Stage 3 required."
+}

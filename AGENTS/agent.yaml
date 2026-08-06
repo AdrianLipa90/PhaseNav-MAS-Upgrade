@@ -1,0 +1,13 @@
+schema_version: 1
+repository: AdrianLipa90/PhaseNav-MAS-Upgrade
+agent_workspace: AGENTS
+entrypoint: AGENTS/README.md
+technical_language: en
+publication_language: pl
+current_stage_file: AGENTS/state/CURRENT_STAGE.yaml
+provenance_log: AGENTS/state/PROVENANCE_LOG.jsonl
+root_pdf: PhaseNav_MAS_Instruction_Manual.pdf
+latex_entrypoint: latex/main.tex
+commit_requires:
+  stage: 6
+  explicit_user_authorisation: true

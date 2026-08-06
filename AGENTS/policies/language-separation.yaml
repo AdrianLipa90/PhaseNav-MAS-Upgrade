@@ -1,0 +1,24 @@
+schema_version: 1
+policy_id: MAS-POL-LANG-001
+status: normative
+technical_layer:
+  language: English
+  includes:
+    - repository documentation
+    - source code and comments
+    - API and protocol contracts
+    - schemas
+    - tests and validation reports
+    - provenance and receipts
+    - agent instructions
+publication_layer:
+  language: Polish
+  includes:
+    - scientific manuscript
+    - theoretical exposition
+    - philosophical interpretation
+    - publication-oriented discussion
+separation_rules:
+  - Technical documentation must not present unvalidated theory as fact.
+  - Publication text must not present untested implementation as confirmed.
+  - Mixed-language source files require an explicit exception receipt.

@@ -1,0 +1,24 @@
+{
+  "receipt_id": "MAS-A-0013.receipt",
+  "action_id": "MAS-A-0013",
+  "timestamp_utc": "2026-08-06T07:58:00Z",
+  "checks": [
+    {
+      "name": "pdf_visual_inspection",
+      "status": "PASS",
+      "evidence": "Rendered all 14 pages at 150 DPI; contact sheet and final Stage 2 pages inspected."
+    },
+    {
+      "name": "pdf_compaction",
+      "status": "PASS",
+      "evidence": "Reduced from 15 to 14 pages; no orphan status page; no clipping or overlap."
+    },
+    {
+      "name": "latex_compile",
+      "status": "PASS",
+      "evidence": "Strict rebuild after compaction; no Overfull/Fatal/Undefined markers."
+    }
+  ],
+  "verdict": "PASS",
+  "notes": "Stage 2 visual closure. No commit or push."
+}

@@ -1,0 +1,29 @@
+schema_version: 1
+policy_id: MAS-POL-COMMIT-001
+status: normative
+commit_allowed_only_when:
+  current_stage: 6
+  explicit_user_authorisation: true
+  required_receipts_present: true
+  latex_source_current: true
+  noema_artifact_manifest_current: true
+  provenance_current: true
+  working_tree_scope_reviewed: true
+prohibited:
+- implicit commits
+- automatic commits at the end of ordinary actions
+- direct push to main without explicit instruction
+- claiming validation from commit existence
+notes:
+- End-of-action documentation updates may be prepared locally before Stage 6.
+- Git itself cannot store an empty directory; directories enter history through files.
+authorised_target:
+  repository: AdrianLipa90/PhaseNav-MAS-Upgrade
+  branch: release/mas-v0.1.0-stage5-pass
+  base_commit: 1495a50a6f8b0ecd8e6da0016f0211c75320fce0
+  main_branch_write_authorised: false
+  merge_authorised: false
+explicit_authorisation:
+  received: true
+  instruction: kontynuuj
+  interpreted_scope: Stage 6 isolated branch commit only

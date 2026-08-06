@@ -1,0 +1,24 @@
+{
+  "receipt_id": "MAS-A-0025.receipt",
+  "action_id": "MAS-A-0025",
+  "timestamp_utc": "2026-08-06T08:33:00Z",
+  "checks": [
+    {
+      "name": "repository_check",
+      "status": "PASS",
+      "evidence": "Stage 4 evidence, report, state, provenance, and LaTeX log validated."
+    },
+    {
+      "name": "latex_compile",
+      "status": "PASS",
+      "evidence": "Strict 19-page build; no fatal, overfull, or undefined markers."
+    },
+    {
+      "name": "stage_gate",
+      "status": "PASS",
+      "evidence": "Stage 3 reopened; Stage 5 blocked; commit remains unauthorised."
+    }
+  ],
+  "verdict": "PASS",
+  "notes": "Stage 4 documentation closure preserves FAIL without weakening the gate."
+}
