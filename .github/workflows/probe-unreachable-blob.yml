@@ -1,0 +1,52 @@
+name: Probe unreachable Stage 6 blob
+
+on:
+  push:
+    branches:
+      - tmp/blob-probe-ed13
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and inspect
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib, json, lzma, zipfile
+          from pathlib import Path
+          encoded = Path('probe/payload.xz.b64').read_text(encoding='ascii')
+          compressed = base64.b64decode(encoded, validate=True)
+          decoded = lzma.decompress(compressed)
+          out = {
+              'encoded_chars': len(encoded),
+              'compressed_bytes': len(compressed),
+              'compressed_sha256': hashlib.sha256(compressed).hexdigest(),
+              'decoded_bytes': len(decoded),
+              'decoded_sha256': hashlib.sha256(decoded).hexdigest(),
+              'decoded_magic_hex': decoded[:16].hex(),
+          }
+          Path('probe/decoded.bin').write_bytes(decoded)
+          try:
+              with zipfile.ZipFile('probe/decoded.bin') as zf:
+                  files = [i for i in zf.infolist() if not i.is_dir()]
+                  out['zip_valid'] = True
+                  out['zip_files'] = len(files)
+                  out['zip_uncompressed_bytes'] = sum(i.file_size for i in files)
+                  out['zip_first_paths'] = [i.filename for i in files[:10]]
+          except Exception as exc:
+              out['zip_valid'] = False
+              out['zip_error'] = repr(exc)
+          Path('probe/report.json').write_text(json.dumps(out, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+          PY
+          rm probe/decoded.bin
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add probe/report.json
+          git commit -m 'chore: record unreachable blob probe' || exit 0
+          git push origin HEAD:tmp/blob-probe-ed13
