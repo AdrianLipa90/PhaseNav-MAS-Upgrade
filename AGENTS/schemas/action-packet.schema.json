@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://phasenav.example/schemas/action-packet.schema.json",
+  "title": "PhaseNav MAS Action Packet",
+  "type": "object",
+  "required": [
+    "action_id",
+    "timestamp_utc",
+    "scope",
+    "authority_source",
+    "requested_operations"
+  ],
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "authority_source": {
+      "type": "object",
+      "required": [
+        "kind",
+        "reference",
+        "authorization_scope"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "USER_INSTRUCTION",
+            "REPOSITORY_POLICY",
+            "SIGNED_TOKEN"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorization_scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "explicitly_forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "requested_operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
