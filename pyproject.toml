@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phasenav-mas"
+version = "0.1.0"
+description = "Optional minimal cognitive-affective agent substrate for canonical PhaseNav"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Adrian Lipa"}]
+dependencies = []
+
+[project.optional-dependencies]
+phasenav = ["ciel-phasenav"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
