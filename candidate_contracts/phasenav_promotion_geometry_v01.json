@@ -1,0 +1,25 @@
+{
+  "contract_id": "PHASENAV_PROMOTION_GEOMETRY_V0_1",
+  "consumer": "PhaseNav-MAS-Upgrade",
+  "status": "CANDIDATE_ONLY",
+  "runtime_default": false,
+  "canon_write_authority": false,
+  "epistemic": "CHYBA",
+  "execution_owner": "PhaseNav-Natural-Coding-System",
+  "required_checks": [
+    "metric_defect_zero",
+    "complex_intertwiner_defect_zero",
+    "unitary_gate_contract",
+    "connection_defect_zero_when_connection_claimed",
+    "curvature_defect_zero_when_curvature_claimed"
+  ],
+  "supported_candidate_surfaces": [
+    "quaternion_single_qubit",
+    "octonion_two_qubit_carrier",
+    "sedenion_three_qubit_carrier",
+    "32ion_four_qubit_carrier",
+    "qgt",
+    "segre_relational_wedge"
+  ],
+  "physical_binding": "OPEN"
+}
