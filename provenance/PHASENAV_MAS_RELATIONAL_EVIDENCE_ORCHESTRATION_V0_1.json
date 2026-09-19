@@ -1,0 +1,29 @@
+{
+  "schema": "PHASENAV_MAS_RELATIONAL_EVIDENCE_ORCHESTRATION_PROVENANCE_V0_1",
+  "status": "CANDIDATE",
+  "active_working": true,
+  "default_enabled": false,
+  "consumer_contract": "MAS_RELATIONAL_EVIDENCE_ORCHESTRATION_V0_1",
+  "upstream": [
+    "GREMLIN:GREMLIN_CROSS_MODAL_RELATIONAL_EVIDENCE_PACKET_V0_1",
+    "PhaseNav-Natural-Coding-System:PNCS_RELATIONAL_EVIDENCE_PACKET_V0_1",
+    "noema-phasenav-core:PHASENAV_RELATIONAL_EVIDENCE_SIDECAR_V0_1",
+    "Fundamental-Physics-Dependency-Graph:FPDG_RELATIONAL_PHASE_OBSERVATION_STAGING_V0_1"
+  ],
+  "pull_requests": {
+    "GREMLIN": "https://github.com/AdrianLipa90/GREMLIN/pull/88",
+    "PNCS": "https://github.com/AdrianLipa90/PhaseNav-Natural-Coding-System/pull/70",
+    "PHASENAV_CORE": "https://github.com/AdrianLipa90/noema-phasenav-core/pull/35",
+    "FPDG": "https://github.com/AdrianLipa90/Fundamental-Physics-Dependency-Graph/pull/22"
+  },
+  "allowed_use": [
+    "candidate evidence routing",
+    "multi-agent source-test dispatch planning",
+    "fail-closed request-for-more-constraints routing",
+    "candidate-to-candidate orchestration benchmarks"
+  ],
+  "forbidden_implicit_promotion": true,
+  "physical_source_selection_allowed": false,
+  "canonical_MAS_behavior_changed": false,
+  "stage6_runtime_materialisation_required_for_execution": true
+}
