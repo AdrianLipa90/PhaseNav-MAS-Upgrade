@@ -1,0 +1,33 @@
+{
+  "schema": "PHASENAV_AGENT_FOUNDATION_HANDOFF_V4_v1",
+  "handoff_id": "PHASENAV:AGENT_FOUNDATION:V4:ZERO_OPEN_ERRORS",
+  "scope": "PHASENAV_AGENT_FOUNDATION_LIBRARY_BASELINE_ONLY",
+  "candidate_sha256": "357b3eea6fd4d937c161577693cd83127f19fb6153ddf95cdf1a5d718d928288",
+  "validation_receipt_sha256": "fe3647c23ea4bcfcb6a2710a1160f25b7e6d232e4127825ed2a97aa5b2fc0d7e",
+  "independent_reaudit": "PASS",
+  "independent_checks_passed": 15,
+  "independent_checks_total": 15,
+  "open_errors": 0,
+  "known_historical_parse_error": "AGENTS/handoffs/events/agents-foundation-corrections-v1-completed.yaml",
+  "historical_error_disposition": "PRESERVED_AND_SUPERSEDED_NOT_COUNTED_AS_OPEN_V4_ERROR",
+  "batch_execution_result": "APPLIED_READY_FOR_LIBRARY_WRITEBACK",
+  "postcondition_result": "PASS_WITH_STANDALONE_VISIBILITY_LIMITATION",
+  "doctor_result": "PASS_WITH_SCOPE_LIMITATIONS",
+  "canon_status": "CANONICAL",
+  "next_required_action": "FULL_REPAIR_V4_TREE_CHECKPOINT",
+  "not_claimed": [
+    "full repair-v4 tree commit",
+    "tag",
+    "bundle checkpoint",
+    "external KANON CURRENT",
+    "runtime enforcement",
+    "authority grant"
+  ],
+  "source_hashes": {
+    "agents-foundation-reaudit-v4-independent.json": "fe3647c23ea4bcfcb6a2710a1160f25b7e6d232e4127825ed2a97aa5b2fc0d7e",
+    "AGENT_FOUNDATION_BATCH_014_DOCTOR_VERDICT.noema.json": "20e26d87c4b660b7520bc9c7813d9333e9b27c91bc345f2a2f21374efa2c357c",
+    "AGENT_FOUNDATION_BATCH_014_EXECUTION_RECEIPT.noema.json": "8ac9919d48aa51c4c39a1f1364883d367fe388f9f636758bc42259e79cd4d4fc",
+    "AGENT_FOUNDATION_BATCH_014_POSTCONDITION_RECEIPT.noema.json": "08ab25f0f7199a54b7cc60ff24338aa3a5573519c1471107ddee2f0eab2f1d72",
+    "AGENT_FOUNDATION_VALIDATED_REPAIR_BASELINE_V4.json": "5a7bbfdf46d70448b77e4812e1e02d751da1b9bc68ce354607415a329002b98f"
+  }
+}

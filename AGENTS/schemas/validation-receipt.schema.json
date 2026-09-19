@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://phasenav.example/schemas/validation-receipt.schema.json",
+  "title": "PhaseNav MAS Validation Receipt with Epistemic Classes",
+  "type": "object",
+  "required": [
+    "receipt_id",
+    "action_id",
+    "timestamp_utc",
+    "checks",
+    "verdict"
+  ],
+  "properties": {
+    "receipt_id": {
+      "type": "string"
+    },
+    "action_id": {
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "status",
+          "epistemic_class",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "SKIP",
+              "UNCONFIRMED"
+            ]
+          },
+          "epistemic_class": {
+            "enum": [
+              "OBSERVED",
+              "DERIVED",
+              "USER_REPORTED",
+              "UNCONFIRMED"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "PARTIAL",
+        "BLOCKED",
+        "UNCONFIRMED"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
