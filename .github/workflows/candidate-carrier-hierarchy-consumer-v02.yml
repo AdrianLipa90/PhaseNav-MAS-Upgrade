@@ -3,6 +3,7 @@ name: Candidate carrier hierarchy consumer v0.2
 on:
   push:
     branches:
+      - main
       - candidate/600cell-working-layer-v0.1-20260911-v02
     paths:
       - 'candidate_contracts/phasenav_carrier_hierarchy_v02.json'
