@@ -1,0 +1,33 @@
+{
+  "contract_id": "PHASENAV_CARRIER_HIERARCHY_V0_2",
+  "consumer": "PhaseNav-MAS-Upgrade",
+  "status": "CANDIDATE_ONLY",
+  "runtime_default": false,
+  "canon_write_authority": false,
+  "epistemic": "CHYBA",
+  "execution_owner": "PhaseNav-Natural-Coding-System",
+  "supported_qubits": [1, 2, 3, 4],
+  "candidate_ceiling_qubits": 4,
+  "supported_candidate_surfaces": [
+    "H_single_qubit_carrier",
+    "O_two_qubit_carrier",
+    "S16_three_qubit_carrier",
+    "A32_four_qubit_carrier",
+    "qgt",
+    "segre_relational_wedge",
+    "ghz_2q_3q_4q"
+  ],
+  "required_checks": [
+    "metric_defect_zero_each_promotion",
+    "complex_intertwiner_defect_zero_each_promotion",
+    "unitary_embedded_single_qubit_gates",
+    "unitary_cnot_all_distinct_pairs_2q_to_4q",
+    "old_subsystem_gate_intertwining_zero",
+    "ghz_2q_3q_4q_exact",
+    "schmidt_rank_two_all_nontrivial_contiguous_splits",
+    "fail_closed_above_4q"
+  ],
+  "physical_binding": "OPEN",
+  "physical_ion_binding": "OPEN",
+  "naming_note": "A32 is a 32-real-dimensional candidate carrier label; it is not a claim of a realised 32-ion physical device."
+}
