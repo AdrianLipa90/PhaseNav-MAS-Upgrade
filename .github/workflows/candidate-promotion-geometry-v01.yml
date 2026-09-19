@@ -1,0 +1,52 @@
+name: Candidate promotion geometry consumer v0.1
+
+on:
+  push:
+    branches:
+      - candidate/600cell-working-layer-v0.1-20260911
+    paths:
+      - 'candidate_contracts/phasenav_promotion_geometry_v01.json'
+      - '.github/workflows/candidate-promotion-geometry-v01.yml'
+  pull_request:
+    paths:
+      - 'candidate_contracts/phasenav_promotion_geometry_v01.json'
+      - '.github/workflows/candidate-promotion-geometry-v01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consumer-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate MAS candidate boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path('candidate_contracts/phasenav_promotion_geometry_v01.json').read_text(encoding='utf-8'))
+          assert data['contract_id'] == 'PHASENAV_PROMOTION_GEOMETRY_V0_1'
+          assert data['consumer'] == 'PhaseNav-MAS-Upgrade'
+          assert data['status'] == 'CANDIDATE_ONLY'
+          assert data['runtime_default'] is False
+          assert data['canon_write_authority'] is False
+          assert data['epistemic'] == 'CHYBA'
+          assert data['execution_owner'] == 'PhaseNav-Natural-Coding-System'
+          assert data['physical_binding'] == 'OPEN'
+          required = {
+              'metric_defect_zero',
+              'complex_intertwiner_defect_zero',
+              'unitary_gate_contract',
+              'connection_defect_zero_when_connection_claimed',
+              'curvature_defect_zero_when_curvature_claimed',
+          }
+          if not required.issubset(set(data['required_checks'])):
+              raise SystemExit('MAS promotion contract lost required fail-closed gates')
+          print('PASS: MAS consumes promotion geometry without runtime/canon authority')
+          PY
