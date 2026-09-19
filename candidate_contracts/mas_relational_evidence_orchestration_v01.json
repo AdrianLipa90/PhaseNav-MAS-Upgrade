@@ -1,0 +1,40 @@
+{
+  "contract_id": "MAS_RELATIONAL_EVIDENCE_ORCHESTRATION_V0_1",
+  "consumer": "PhaseNav-MAS-Upgrade",
+  "status": "CANDIDATE_ONLY",
+  "runtime_default": false,
+  "canon_write_authority": false,
+  "epistemic": "CHYBA",
+  "execution_owner": "PhaseNav-Natural-Coding-System",
+  "upstream_schema": "PNCS_RELATIONAL_EVIDENCE_PACKET_V0_1",
+  "embedded_source_schema": "GREMLIN_CROSS_MODAL_RELATIONAL_EVIDENCE_PACKET_V0_1",
+  "allowed_consistency_states": [
+    "CONSISTENT",
+    "INCONSISTENT",
+    "UNDERDETERMINED"
+  ],
+  "route_table": {
+    "INCONSISTENT": "STOP_DECLARED_MODEL",
+    "UNDERDETERMINED": "REQUEST_MORE_CONSTRAINTS",
+    "CONSISTENT_SOURCE_BLOCKED": "NO_SOURCE_ROUTE",
+    "CONSISTENT_SOURCE_ADMISSIBLE": "ALLOW_CANDIDATE_SOURCE_TESTS"
+  },
+  "required_invariants": [
+    "physical_source_selected_false",
+    "flatten_into_t36_false",
+    "semantic_holonomy_equivalence_open",
+    "embedded_gremlin_packet_hash_verified",
+    "wrapper_and_embedded_consistency_match",
+    "wrapper_and_embedded_source_admissibility_match",
+    "exact_upstream_commit_provenance"
+  ],
+  "forbidden_actions": [
+    "select_physical_source",
+    "promote_candidate_to_canon",
+    "flatten_evidence_into_t36",
+    "rewrite_upstream_consistency_state",
+    "infer_semantic_chemical_holonomy_equivalence"
+  ],
+  "stage6_runtime_binding": "BLOCKED_UNTIL_COMPLETE_STAGE6_MATERIALISATION",
+  "physical_binding": "OPEN"
+}
