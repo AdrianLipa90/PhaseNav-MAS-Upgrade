@@ -3,6 +3,7 @@ name: Candidate promotion geometry consumer v0.1
 on:
   push:
     branches:
+      - main
       - candidate/600cell-working-layer-v0.1-20260911
     paths:
       - 'candidate_contracts/phasenav_promotion_geometry_v01.json'
