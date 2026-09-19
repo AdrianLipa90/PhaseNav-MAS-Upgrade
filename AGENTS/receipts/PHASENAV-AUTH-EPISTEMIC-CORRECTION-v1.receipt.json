@@ -1,0 +1,36 @@
+{
+  "receipt_id": "PHASENAV-AUTH-EPISTEMIC-CORRECTION-v1",
+  "action_id": "PHASENAV-AUTH-EPISTEMIC-CORRECTION-v1",
+  "timestamp_utc": "2026-08-06T22:40:00Z",
+  "checks": [
+    {
+      "name": "authority_source_required",
+      "status": "PASS",
+      "epistemic_class": "OBSERVED",
+      "evidence": "action-packet.schema.json requires authority_source",
+      "source_hash": "f38d615cb37dc80dd899160f30b9f2a9f17b5410ee23e27aa082102d9d162a0d"
+    },
+    {
+      "name": "epistemic_class_required",
+      "status": "PASS",
+      "epistemic_class": "OBSERVED",
+      "evidence": "validation-receipt.schema.json requires epistemic_class for every check",
+      "source_hash": "94cca5924d740216a0b7f3a543b87489e928fa5bc4f3b7fd5ee4b4f5914f1e52"
+    },
+    {
+      "name": "missing_evidence_not_inferred",
+      "status": "PASS",
+      "epistemic_class": "DERIVED",
+      "evidence": "UNCONFIRMED is an explicit status and epistemic class; evidence is mandatory",
+      "source_hash": "94cca5924d740216a0b7f3a543b87489e928fa5bc4f3b7fd5ee4b4f5914f1e52"
+    },
+    {
+      "name": "main_write_authority",
+      "status": "UNCONFIRMED",
+      "epistemic_class": "UNCONFIRMED",
+      "evidence": "No authority for main-branch write is present; no main write is claimed."
+    }
+  ],
+  "verdict": "PARTIAL",
+  "notes": "Schema correction PASS; publication is isolated to phasenav/agents-foundation-v4-correction."
+}
