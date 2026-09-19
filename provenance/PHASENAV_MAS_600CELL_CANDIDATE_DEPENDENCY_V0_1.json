@@ -1,0 +1,20 @@
+{
+  "schema": "PHASENAV_MAS_600CELL_CANDIDATE_DEPENDENCY_V0_1",
+  "status": "CANDIDATE",
+  "active_working": true,
+  "default_enabled": false,
+  "candidate_id": "600CELL_S3_ANGULAR_L0_L5_V0_1",
+  "upstream": [
+    "The-Fundamental-Theory-of-Informational-Relations:TIR_600CELL_S3_CANDIDATE_WORKING_LAYER_V0_1",
+    "PhaseNav-Natural-Coding-System:PNCS_600CELL_S3_CANDIDATE_V0_1",
+    "noema-phasenav-core:NOEMA_WORKING_IMPLEMENTATION_REGISTRY_V0_1"
+  ],
+  "allowed_use": [
+    "explicit candidate experiments",
+    "MAS routing benchmarks",
+    "spectral carrier comparisons",
+    "candidate-to-candidate integration"
+  ],
+  "forbidden_implicit_promotion": true,
+  "canonical_MAS_behavior_changed": false
+}
