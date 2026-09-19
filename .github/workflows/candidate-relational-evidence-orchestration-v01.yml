@@ -1,0 +1,69 @@
+name: Candidate relational evidence orchestration v0.1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'candidate_contracts/mas_relational_evidence_orchestration_v01.json'
+      - 'provenance/PHASENAV_MAS_RELATIONAL_EVIDENCE_ORCHESTRATION_V0_1.json'
+      - '.github/workflows/candidate-relational-evidence-orchestration-v01.yml'
+  pull_request:
+    paths:
+      - 'candidate_contracts/mas_relational_evidence_orchestration_v01.json'
+      - 'provenance/PHASENAV_MAS_RELATIONAL_EVIDENCE_ORCHESTRATION_V0_1.json'
+      - '.github/workflows/candidate-relational-evidence-orchestration-v01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source-neutral MAS orchestration boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          contract = json.loads(
+              Path('candidate_contracts/mas_relational_evidence_orchestration_v01.json')
+              .read_text(encoding='utf-8')
+          )
+          provenance = json.loads(
+              Path('provenance/PHASENAV_MAS_RELATIONAL_EVIDENCE_ORCHESTRATION_V0_1.json')
+              .read_text(encoding='utf-8')
+          )
+
+          assert contract['contract_id'] == 'MAS_RELATIONAL_EVIDENCE_ORCHESTRATION_V0_1'
+          assert contract['status'] == 'CANDIDATE_ONLY'
+          assert contract['runtime_default'] is False
+          assert contract['canon_write_authority'] is False
+          assert contract['epistemic'] == 'CHYBA'
+          assert contract['execution_owner'] == 'PhaseNav-Natural-Coding-System'
+          assert contract['upstream_schema'] == 'PNCS_RELATIONAL_EVIDENCE_PACKET_V0_1'
+          assert contract['embedded_source_schema'] == 'GREMLIN_CROSS_MODAL_RELATIONAL_EVIDENCE_PACKET_V0_1'
+          assert set(contract['allowed_consistency_states']) == {
+              'CONSISTENT', 'INCONSISTENT', 'UNDERDETERMINED'
+          }
+          assert contract['route_table']['INCONSISTENT'] == 'STOP_DECLARED_MODEL'
+          assert contract['route_table']['UNDERDETERMINED'] == 'REQUEST_MORE_CONSTRAINTS'
+          assert contract['route_table']['CONSISTENT_SOURCE_BLOCKED'] == 'NO_SOURCE_ROUTE'
+          assert contract['route_table']['CONSISTENT_SOURCE_ADMISSIBLE'] == 'ALLOW_CANDIDATE_SOURCE_TESTS'
+          assert 'select_physical_source' in contract['forbidden_actions']
+          assert 'flatten_evidence_into_t36' in contract['forbidden_actions']
+          assert contract['stage6_runtime_binding'] == 'BLOCKED_UNTIL_COMPLETE_STAGE6_MATERIALISATION'
+          assert contract['physical_binding'] == 'OPEN'
+
+          assert provenance['status'] == 'CANDIDATE'
+          assert provenance['default_enabled'] is False
+          assert provenance['physical_source_selection_allowed'] is False
+          assert provenance['canonical_MAS_behavior_changed'] is False
+          assert provenance['stage6_runtime_materialisation_required_for_execution'] is True
+          assert provenance['consumer_contract'] == contract['contract_id']
+
+          print('PASS: MAS evidence orchestration is candidate-only and source-neutral')
+          PY
