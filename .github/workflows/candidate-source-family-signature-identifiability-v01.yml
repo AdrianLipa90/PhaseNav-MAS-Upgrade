@@ -1,0 +1,105 @@
+name: Candidate source-family signature identifiability v0.1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'candidate_contracts/mas_source_family_signature_identifiability_v01.json'
+      - 'provenance/PHASENAV_MAS_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_V0_1.json'
+      - '.github/workflows/candidate-source-family-signature-identifiability-v01.yml'
+  pull_request:
+    paths:
+      - 'candidate_contracts/mas_source_family_signature_identifiability_v01.json'
+      - 'provenance/PHASENAV_MAS_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_V0_1.json'
+      - '.github/workflows/candidate-source-family-signature-identifiability-v01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source-family identifiability orchestration boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          contract = json.loads(
+              Path('candidate_contracts/mas_source_family_signature_identifiability_v01.json')
+              .read_text(encoding='utf-8')
+          )
+          provenance = json.loads(
+              Path('provenance/PHASENAV_MAS_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_V0_1.json')
+              .read_text(encoding='utf-8')
+          )
+
+          assert contract['contract_id'] == 'MAS_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_V0_1'
+          assert contract['status'] == 'CANDIDATE_ONLY'
+          assert contract['runtime_default'] is False
+          assert contract['canon_write_authority'] is False
+          assert contract['epistemic'] == 'CHYBA'
+          assert contract['execution_owner'] == 'PhaseNav-Natural-Coding-System'
+          assert contract['upstream_schema'] == 'GREMLIN_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_V0_1'
+
+          assert set(contract['allowed_source_family_states']) == {
+              'UNDERDETERMINED',
+              'ILL_CONDITIONED',
+              'IDENTIFIABLE',
+          }
+          assert set(contract['allowed_routes']) == {
+              'REQUEST_MORE_INDEPENDENT_CHANNELS',
+              'REQUEST_BETTER_CONDITIONING',
+              'REQUEST_HELD_OUT_VALIDATION',
+              'NO_SOURCE_ROUTE',
+              'STOP_DECLARED_SOURCE_FAMILY_MODEL',
+              'ALLOW_CANDIDATE_SOURCE_FAMILY_TESTS',
+          }
+
+          policy = contract['route_policy']
+          assert policy['UNDERDETERMINED'] == 'REQUEST_MORE_INDEPENDENT_CHANNELS'
+          assert policy['ILL_CONDITIONED'] == 'REQUEST_BETTER_CONDITIONING'
+          assert policy['IDENTIFIABLE_NO_HELDOUT'] == 'REQUEST_HELD_OUT_VALIDATION'
+          assert policy['IDENTIFIABLE_CROSS_MODAL_BLOCKED'] == 'NO_SOURCE_ROUTE'
+          assert policy['IDENTIFIABLE_HELDOUT_NOT_BETTER_THAN_NULL'] == 'STOP_DECLARED_SOURCE_FAMILY_MODEL'
+          assert policy['IDENTIFIABLE_HELDOUT_POSITIVE_AND_CROSS_MODAL_ADMISSIBLE'] == 'ALLOW_CANDIDATE_SOURCE_FAMILY_TESTS'
+
+          invariants = set(contract['required_invariants'])
+          assert 'physical_source_selected_false' in invariants
+          assert 'source_family_packet_hash_verified' in invariants
+          assert 'unique_amplitudes_only_when_identifiable' in invariants
+          assert 'nullspace_preserved_when_rank_deficient' in invariants
+          assert 'conditioning_gate_preserved' in invariants
+          assert 'heldout_independent_for_candidate_source_family_route' in invariants
+
+          forbidden = set(contract['forbidden_actions'])
+          assert 'select_physical_source' in forbidden
+          assert 'rank_source_families_as_true_false' in forbidden
+          assert 'treat_training_fit_as_heldout_confirmation' in forbidden
+          assert 'flatten_source_family_evidence_into_t36' in forbidden
+
+          validated = contract['validated_upstream']
+          upstream = provenance['upstream']
+          assert validated['commit'] == upstream['commit']
+          assert validated['run_id'] == upstream['workflow_run_id']
+          assert upstream['commit'] == '875132098ac74ab209c0e90cc9f9152a43792ec6'
+          assert upstream['workflow_run_id'] == 35486534962
+          assert upstream['workflow_result'] == 'SUCCESS'
+          assert upstream['repository_tests'] == '1460 passed, 1 skipped'
+          assert upstream['wheel_build'] == 'PASS'
+          assert upstream['out_of_tree_smoke'] == 'PASS'
+
+          assert provenance['status'] == 'CANDIDATE'
+          assert provenance['default_enabled'] is False
+          assert provenance['physical_source_selection_allowed'] is False
+          assert provenance['canonical_MAS_behavior_changed'] is False
+          assert provenance['stage6_runtime_materialisation_required_for_execution'] is True
+          assert contract['stage6_runtime_binding'] == 'BLOCKED_UNTIL_COMPLETE_STAGE6_MATERIALISATION'
+          assert contract['physical_binding'] == 'OPEN'
+
+          print('PASS: MAS source-family routing preserves degeneracy and source neutrality')
+          PY
