@@ -1,0 +1,61 @@
+{
+  "contract_id": "MAS_IDENTIFIABILITY_MEASUREMENT_DESIGN_V0_1",
+  "consumer": "PhaseNav-MAS-Upgrade",
+  "status": "CANDIDATE_ONLY",
+  "runtime_default": false,
+  "canon_write_authority": false,
+  "epistemic": "CHYBA",
+  "execution_owner": "PhaseNav-Natural-Coding-System",
+  "upstream_schema": "GREMLIN_IDENTIFIABILITY_MEASUREMENT_DESIGN_V0_1",
+  "validated_upstream": {
+    "repository": "AdrianLipa90/GREMLIN",
+    "branch": "integrate/relational-phase-observation-v0.1",
+    "commit": "91a0cc01388b38e6e624f2b1278fd736f08b1c05",
+    "workflow": "GREMLIN Repository Fail-Loud Audit v0.1",
+    "run_id": 35487473520,
+    "result": "SUCCESS_1485_PASS_1_SKIP_WHEEL_SMOKE_PASS"
+  },
+  "allowed_policies": [
+    "RANK_THEN_NULLSPACE",
+    "E_OPTIMAL",
+    "D_OPTIMAL"
+  ],
+  "policy_scope": {
+    "UNDERDETERMINED": "RANK_THEN_NULLSPACE",
+    "ILL_CONDITIONED": [
+      "E_OPTIMAL",
+      "D_OPTIMAL"
+    ],
+    "IDENTIFIABLE": [
+      "E_OPTIMAL",
+      "D_OPTIMAL"
+    ]
+  },
+  "required_invariants": [
+    "physical_source_selected_false",
+    "measurement_selection_is_not_physical_experiment_verdict",
+    "packet_hash_verified",
+    "rank_gain_primary_when_source_geometry_underdetermined",
+    "nullspace_power_preserved",
+    "correlated_measurements_use_conditional_schur_update",
+    "full_rank_conditioning_policy_declared",
+    "exact_upstream_commit_provenance"
+  ],
+  "orchestration_actions": {
+    "rank_gain_zero_while_underdetermined": "REQUEST_DIFFERENT_INDEPENDENT_CHANNEL",
+    "rank_gain_positive_while_underdetermined": "ALLOW_CANDIDATE_MEASUREMENT_PLANNING",
+    "full_rank_e_or_d_gain_reported": "ALLOW_CANDIDATE_MEASUREMENT_PLANNING",
+    "real_world_feasibility_missing": "REQUEST_DOMAIN_FEASIBILITY_REVIEW"
+  },
+  "forbidden_actions": [
+    "select_physical_source",
+    "treat_selected_candidate_as_true_source",
+    "treat_information_gain_as_universal_experiment_utility",
+    "ignore_measurement_cross_covariance",
+    "double_count_correlated_information",
+    "promote_candidate_measurement_to_canon",
+    "flatten_measurement_design_into_t36"
+  ],
+  "stage6_runtime_binding": "BLOCKED_UNTIL_COMPLETE_STAGE6_MATERIALISATION",
+  "physical_binding": "OPEN"
+}
