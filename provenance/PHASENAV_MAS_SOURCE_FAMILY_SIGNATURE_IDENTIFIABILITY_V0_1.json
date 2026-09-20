@@ -1,0 +1,30 @@
+{
+  "schema": "PHASENAV_MAS_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_PROVENANCE_V0_1",
+  "status": "CANDIDATE",
+  "active_working": true,
+  "default_enabled": false,
+  "consumer_contract": "MAS_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_V0_1",
+  "upstream": {
+    "repository": "AdrianLipa90/GREMLIN",
+    "branch": "integrate/relational-phase-observation-v0.1",
+    "commit": "875132098ac74ab209c0e90cc9f9152a43792ec6",
+    "schema": "GREMLIN_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_V0_1",
+    "workflow": "GREMLIN Repository Fail-Loud Audit v0.1",
+    "workflow_run_id": 35486534962,
+    "workflow_result": "SUCCESS",
+    "repository_tests": "1460 passed, 1 skipped",
+    "wheel_build": "PASS",
+    "out_of_tree_smoke": "PASS"
+  },
+  "allowed_use": [
+    "source-family rank diagnostics",
+    "conditioning diagnostics",
+    "request-more-independent-channels routing",
+    "held-out candidate source-family test routing",
+    "degeneracy-preserving multi-agent planning"
+  ],
+  "forbidden_implicit_promotion": true,
+  "physical_source_selection_allowed": false,
+  "canonical_MAS_behavior_changed": false,
+  "stage6_runtime_materialisation_required_for_execution": true
+}

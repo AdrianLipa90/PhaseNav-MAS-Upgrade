@@ -1,0 +1,62 @@
+{
+  "contract_id": "MAS_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_V0_1",
+  "consumer": "PhaseNav-MAS-Upgrade",
+  "status": "CANDIDATE_ONLY",
+  "runtime_default": false,
+  "canon_write_authority": false,
+  "epistemic": "CHYBA",
+  "execution_owner": "PhaseNav-Natural-Coding-System",
+  "upstream_schema": "GREMLIN_SOURCE_FAMILY_SIGNATURE_IDENTIFIABILITY_V0_1",
+  "validated_upstream": {
+    "repository": "AdrianLipa90/GREMLIN",
+    "branch": "integrate/relational-phase-observation-v0.1",
+    "commit": "875132098ac74ab209c0e90cc9f9152a43792ec6",
+    "workflow": "GREMLIN Repository Fail-Loud Audit v0.1",
+    "run_id": 35486534962,
+    "result": "SUCCESS_1460_PASS_1_SKIP_WHEEL_SMOKE_PASS"
+  },
+  "allowed_source_family_states": [
+    "UNDERDETERMINED",
+    "ILL_CONDITIONED",
+    "IDENTIFIABLE"
+  ],
+  "allowed_routes": [
+    "REQUEST_MORE_INDEPENDENT_CHANNELS",
+    "REQUEST_BETTER_CONDITIONING",
+    "REQUEST_HELD_OUT_VALIDATION",
+    "NO_SOURCE_ROUTE",
+    "STOP_DECLARED_SOURCE_FAMILY_MODEL",
+    "ALLOW_CANDIDATE_SOURCE_FAMILY_TESTS"
+  ],
+  "required_invariants": [
+    "physical_source_selected_false",
+    "source_family_packet_hash_verified",
+    "fit_signatures_residual_covariance_bound_to_packet",
+    "unique_amplitudes_only_when_identifiable",
+    "nullspace_preserved_when_rank_deficient",
+    "conditioning_gate_preserved",
+    "heldout_independent_for_candidate_source_family_route",
+    "cross_modal_source_routing_admissible_for_candidate_source_family_route",
+    "exact_upstream_commit_provenance"
+  ],
+  "route_policy": {
+    "UNDERDETERMINED": "REQUEST_MORE_INDEPENDENT_CHANNELS",
+    "ILL_CONDITIONED": "REQUEST_BETTER_CONDITIONING",
+    "IDENTIFIABLE_NO_HELDOUT": "REQUEST_HELD_OUT_VALIDATION",
+    "IDENTIFIABLE_CROSS_MODAL_BLOCKED": "NO_SOURCE_ROUTE",
+    "IDENTIFIABLE_HELDOUT_NOT_BETTER_THAN_NULL": "STOP_DECLARED_SOURCE_FAMILY_MODEL",
+    "IDENTIFIABLE_HELDOUT_POSITIVE_AND_CROSS_MODAL_ADMISSIBLE": "ALLOW_CANDIDATE_SOURCE_FAMILY_TESTS"
+  },
+  "forbidden_actions": [
+    "select_physical_source",
+    "rank_source_families_as_true_false",
+    "promote_candidate_amplitude_to_physical_cause",
+    "promote_candidate_to_canon",
+    "rewrite_gremlin_rank_or_condition_state",
+    "ignore_nullspace_degeneracy",
+    "treat_training_fit_as_heldout_confirmation",
+    "flatten_source_family_evidence_into_t36"
+  ],
+  "stage6_runtime_binding": "BLOCKED_UNTIL_COMPLETE_STAGE6_MATERIALISATION",
+  "physical_binding": "OPEN"
+}
