@@ -1,0 +1,95 @@
+name: Candidate identifiability measurement design v0.1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'candidate_contracts/mas_identifiability_measurement_design_v01.json'
+      - 'provenance/PHASENAV_MAS_IDENTIFIABILITY_MEASUREMENT_DESIGN_V0_1.json'
+      - '.github/workflows/candidate-identifiability-measurement-design-v01.yml'
+  pull_request:
+    paths:
+      - 'candidate_contracts/mas_identifiability_measurement_design_v01.json'
+      - 'provenance/PHASENAV_MAS_IDENTIFIABILITY_MEASUREMENT_DESIGN_V0_1.json'
+      - '.github/workflows/candidate-identifiability-measurement-design-v01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate identifiability-driven measurement design boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          contract = json.loads(
+              Path('candidate_contracts/mas_identifiability_measurement_design_v01.json')
+              .read_text(encoding='utf-8')
+          )
+          provenance = json.loads(
+              Path('provenance/PHASENAV_MAS_IDENTIFIABILITY_MEASUREMENT_DESIGN_V0_1.json')
+              .read_text(encoding='utf-8')
+          )
+
+          assert contract['contract_id'] == 'MAS_IDENTIFIABILITY_MEASUREMENT_DESIGN_V0_1'
+          assert contract['status'] == 'CANDIDATE_ONLY'
+          assert contract['runtime_default'] is False
+          assert contract['canon_write_authority'] is False
+          assert contract['epistemic'] == 'CHYBA'
+          assert contract['execution_owner'] == 'PhaseNav-Natural-Coding-System'
+          assert contract['upstream_schema'] == 'GREMLIN_IDENTIFIABILITY_MEASUREMENT_DESIGN_V0_1'
+
+          assert set(contract['allowed_policies']) == {
+              'RANK_THEN_NULLSPACE',
+              'E_OPTIMAL',
+              'D_OPTIMAL',
+          }
+          assert contract['policy_scope']['UNDERDETERMINED'] == 'RANK_THEN_NULLSPACE'
+          assert set(contract['policy_scope']['ILL_CONDITIONED']) == {'E_OPTIMAL', 'D_OPTIMAL'}
+          assert set(contract['policy_scope']['IDENTIFIABLE']) == {'E_OPTIMAL', 'D_OPTIMAL'}
+
+          invariants = set(contract['required_invariants'])
+          assert 'physical_source_selected_false' in invariants
+          assert 'measurement_selection_is_not_physical_experiment_verdict' in invariants
+          assert 'rank_gain_primary_when_source_geometry_underdetermined' in invariants
+          assert 'nullspace_power_preserved' in invariants
+          assert 'correlated_measurements_use_conditional_schur_update' in invariants
+          assert 'full_rank_conditioning_policy_declared' in invariants
+
+          forbidden = set(contract['forbidden_actions'])
+          assert 'select_physical_source' in forbidden
+          assert 'treat_information_gain_as_universal_experiment_utility' in forbidden
+          assert 'ignore_measurement_cross_covariance' in forbidden
+          assert 'double_count_correlated_information' in forbidden
+          assert 'flatten_measurement_design_into_t36' in forbidden
+
+          validated = contract['validated_upstream']
+          upstream = provenance['upstream']
+          assert validated['commit'] == upstream['commit']
+          assert validated['run_id'] == upstream['workflow_run_id']
+          assert upstream['commit'] == '91a0cc01388b38e6e624f2b1278fd736f08b1c05'
+          assert upstream['workflow_run_id'] == 35487473520
+          assert upstream['workflow_result'] == 'SUCCESS'
+          assert upstream['repository_tests'] == '1485 passed, 1 skipped'
+          assert upstream['wheel_build'] == 'PASS'
+          assert upstream['out_of_tree_smoke'] == 'PASS'
+
+          assert provenance['status'] == 'CANDIDATE'
+          assert provenance['default_enabled'] is False
+          assert provenance['physical_source_selection_allowed'] is False
+          assert provenance['physical_experiment_verdict_allowed'] is False
+          assert provenance['canonical_MAS_behavior_changed'] is False
+          assert provenance['stage6_runtime_materialisation_required_for_execution'] is True
+
+          assert contract['stage6_runtime_binding'] == 'BLOCKED_UNTIL_COMPLETE_STAGE6_MATERIALISATION'
+          assert contract['physical_binding'] == 'OPEN'
+
+          print('PASS: MAS measurement design is candidate-only and information-geometric')
+          PY
