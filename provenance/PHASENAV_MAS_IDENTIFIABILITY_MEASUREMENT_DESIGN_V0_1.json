@@ -1,0 +1,32 @@
+{
+  "schema": "PHASENAV_MAS_IDENTIFIABILITY_MEASUREMENT_DESIGN_PROVENANCE_V0_1",
+  "status": "CANDIDATE",
+  "active_working": true,
+  "default_enabled": false,
+  "consumer_contract": "MAS_IDENTIFIABILITY_MEASUREMENT_DESIGN_V0_1",
+  "upstream": {
+    "repository": "AdrianLipa90/GREMLIN",
+    "branch": "integrate/relational-phase-observation-v0.1",
+    "commit": "91a0cc01388b38e6e624f2b1278fd736f08b1c05",
+    "schema": "GREMLIN_IDENTIFIABILITY_MEASUREMENT_DESIGN_V0_1",
+    "workflow": "GREMLIN Repository Fail-Loud Audit v0.1",
+    "workflow_run_id": 35487473520,
+    "workflow_result": "SUCCESS",
+    "repository_tests": "1485 passed, 1 skipped",
+    "wheel_build": "PASS",
+    "out_of_tree_smoke": "PASS"
+  },
+  "allowed_use": [
+    "candidate next-measurement planning",
+    "rank-restoration planning",
+    "nullspace-probing planning",
+    "E-optimal candidate planning",
+    "D-optimal candidate planning",
+    "correlated-measurement conditional-information diagnostics"
+  ],
+  "forbidden_implicit_promotion": true,
+  "physical_source_selection_allowed": false,
+  "physical_experiment_verdict_allowed": false,
+  "canonical_MAS_behavior_changed": false,
+  "stage6_runtime_materialisation_required_for_execution": true
+}
