@@ -1,0 +1,70 @@
+{
+  "contract_id": "MAS_SOURCE_FAMILY_CHANNEL_DESIGN_V0_1",
+  "consumer": "PhaseNav-MAS-Upgrade",
+  "status": "CANDIDATE_ONLY",
+  "runtime_default": false,
+  "canon_write_authority": false,
+  "epistemic": "CHYBA",
+  "execution_owner": "PhaseNav-Natural-Coding-System",
+  "upstream_schema": "GREMLIN_SOURCE_FAMILY_CHANNEL_DESIGN_V0_1",
+  "validated_upstream": {
+    "repository": "AdrianLipa90/GREMLIN",
+    "branch": "integrate/source-family-channel-design-v0.1",
+    "pull_request": "https://github.com/AdrianLipa90/GREMLIN/pull/93",
+    "commit": "812b992e587b9262beef84e731fadce8ef37cdef",
+    "workflow": "GREMLIN Repository Fail-Loud Audit v0.1",
+    "run_id": 35487140000,
+    "result": "SUCCESS_1473_PASS_1_SKIP_WHEEL_SMOKE_PASS"
+  },
+  "allowed_parent_states": [
+    "UNDERDETERMINED",
+    "ILL_CONDITIONED",
+    "IDENTIFIABLE"
+  ],
+  "allowed_channel_classifications": [
+    "RANK_LIFTING",
+    "NULLSPACE_BLIND",
+    "CONDITION_IMPROVING",
+    "NO_GEOMETRIC_GAIN"
+  ],
+  "allowed_routes": [
+    "PROPOSE_RANK_LIFTING_MEASUREMENT",
+    "NO_AVAILABLE_CHANNEL_BREAKS_DEGENERACY",
+    "PROPOSE_CONDITIONING_MEASUREMENT",
+    "NO_AVAILABLE_CHANNEL_IMPROVES_CONDITIONING",
+    "OPTIONAL_PRECISION_PLANNING"
+  ],
+  "required_invariants": [
+    "physical_source_selected_false",
+    "experimental_feasibility_asserted_false",
+    "channel_design_packet_hash_verified",
+    "parent_signature_matrix_and_covariance_bound_to_packet",
+    "candidate_channel_source_response_sigma_and_provenance_bound_to_packet",
+    "single_scalar_channel_rank_gain_at_most_one",
+    "rank_lift_requires_nonzero_current_nullspace_projection",
+    "multi_channel_rank_gain_equals_nullspace_coverage_rank",
+    "correlated_new_channels_fail_closed_in_v0_1",
+    "greedy_plan_marked_heuristic_not_global_optimum",
+    "exact_upstream_commit_provenance"
+  ],
+  "route_policy": {
+    "UNDERDETERMINED_WITH_RANK_LIFT": "PROPOSE_RANK_LIFTING_MEASUREMENT",
+    "UNDERDETERMINED_WITHOUT_RANK_LIFT": "NO_AVAILABLE_CHANNEL_BREAKS_DEGENERACY",
+    "ILL_CONDITIONED_WITH_GAIN": "PROPOSE_CONDITIONING_MEASUREMENT",
+    "ILL_CONDITIONED_WITHOUT_GAIN": "NO_AVAILABLE_CHANNEL_IMPROVES_CONDITIONING",
+    "IDENTIFIABLE": "OPTIONAL_PRECISION_PLANNING"
+  },
+  "forbidden_actions": [
+    "select_physical_source",
+    "assert_experimental_feasibility",
+    "promote_rank_lift_to_source_truth",
+    "promote_condition_improvement_to_source_truth",
+    "promote_candidate_to_canon",
+    "rewrite_gremlin_parent_geometry",
+    "accept_correlated_new_channel_without_augmented_covariance",
+    "claim_greedy_plan_global_optimum",
+    "flatten_channel_design_evidence_into_t36"
+  ],
+  "stage6_runtime_binding": "BLOCKED_UNTIL_COMPLETE_STAGE6_MATERIALISATION",
+  "physical_binding": "OPEN"
+}

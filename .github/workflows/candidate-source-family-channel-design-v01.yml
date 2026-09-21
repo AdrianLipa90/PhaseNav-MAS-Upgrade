@@ -1,0 +1,107 @@
+name: Candidate source-family channel design v0.1
+
+on:
+  pull_request:
+    paths:
+      - 'candidate_contracts/mas_source_family_channel_design_v01.json'
+      - 'provenance/PHASENAV_MAS_SOURCE_FAMILY_CHANNEL_DESIGN_V0_1.json'
+      - '.github/workflows/candidate-source-family-channel-design-v01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source-family channel-design orchestration boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          contract = json.loads(
+              Path('candidate_contracts/mas_source_family_channel_design_v01.json')
+              .read_text(encoding='utf-8')
+          )
+          provenance = json.loads(
+              Path('provenance/PHASENAV_MAS_SOURCE_FAMILY_CHANNEL_DESIGN_V0_1.json')
+              .read_text(encoding='utf-8')
+          )
+
+          assert contract['contract_id'] == 'MAS_SOURCE_FAMILY_CHANNEL_DESIGN_V0_1'
+          assert contract['status'] == 'CANDIDATE_ONLY'
+          assert contract['runtime_default'] is False
+          assert contract['canon_write_authority'] is False
+          assert contract['epistemic'] == 'CHYBA'
+          assert contract['execution_owner'] == 'PhaseNav-Natural-Coding-System'
+          assert contract['upstream_schema'] == 'GREMLIN_SOURCE_FAMILY_CHANNEL_DESIGN_V0_1'
+
+          assert set(contract['allowed_parent_states']) == {
+              'UNDERDETERMINED',
+              'ILL_CONDITIONED',
+              'IDENTIFIABLE',
+          }
+          assert set(contract['allowed_channel_classifications']) == {
+              'RANK_LIFTING',
+              'NULLSPACE_BLIND',
+              'CONDITION_IMPROVING',
+              'NO_GEOMETRIC_GAIN',
+          }
+          assert set(contract['allowed_routes']) == {
+              'PROPOSE_RANK_LIFTING_MEASUREMENT',
+              'NO_AVAILABLE_CHANNEL_BREAKS_DEGENERACY',
+              'PROPOSE_CONDITIONING_MEASUREMENT',
+              'NO_AVAILABLE_CHANNEL_IMPROVES_CONDITIONING',
+              'OPTIONAL_PRECISION_PLANNING',
+          }
+
+          invariants = set(contract['required_invariants'])
+          required = {
+              'physical_source_selected_false',
+              'experimental_feasibility_asserted_false',
+              'channel_design_packet_hash_verified',
+              'parent_signature_matrix_and_covariance_bound_to_packet',
+              'candidate_channel_source_response_sigma_and_provenance_bound_to_packet',
+              'single_scalar_channel_rank_gain_at_most_one',
+              'rank_lift_requires_nonzero_current_nullspace_projection',
+              'multi_channel_rank_gain_equals_nullspace_coverage_rank',
+              'correlated_new_channels_fail_closed_in_v0_1',
+              'greedy_plan_marked_heuristic_not_global_optimum',
+              'exact_upstream_commit_provenance',
+          }
+          assert required.issubset(invariants)
+
+          forbidden = set(contract['forbidden_actions'])
+          assert 'select_physical_source' in forbidden
+          assert 'assert_experimental_feasibility' in forbidden
+          assert 'claim_greedy_plan_global_optimum' in forbidden
+          assert 'flatten_channel_design_evidence_into_t36' in forbidden
+
+          validated = contract['validated_upstream']
+          upstream = provenance['upstream']
+          assert validated['commit'] == upstream['commit']
+          assert validated['run_id'] == upstream['workflow_run_id']
+          assert upstream['commit'] == '812b992e587b9262beef84e731fadce8ef37cdef'
+          assert upstream['workflow_run_id'] == 35487140000
+          assert upstream['workflow_result'] == 'SUCCESS'
+          assert upstream['repository_tests'] == '1473 passed, 1 skipped'
+          assert upstream['wheel_build'] == 'PASS'
+          assert upstream['out_of_tree_smoke'] == 'PASS'
+
+          parent = provenance['parent_source_family_gate']
+          assert parent['commit'] == 'f1a7d9ec78c24ef3da56979fbb0a260e9bd9ffd2'
+          assert parent['workflow_run_id'] == 35486688636
+          assert parent['workflow_result'] == 'SUCCESS'
+
+          assert provenance['physical_source_selection_allowed'] is False
+          assert provenance['experimental_feasibility_assertion_allowed'] is False
+          assert provenance['canonical_MAS_behavior_changed'] is False
+          assert provenance['stage6_runtime_materialisation_required_for_execution'] is True
+          assert contract['stage6_runtime_binding'] == 'BLOCKED_UNTIL_COMPLETE_STAGE6_MATERIALISATION'
+          assert contract['physical_binding'] == 'OPEN'
+
+          print('PASS: MAS channel-design routing is source-neutral and feasibility-neutral')
+          PY
