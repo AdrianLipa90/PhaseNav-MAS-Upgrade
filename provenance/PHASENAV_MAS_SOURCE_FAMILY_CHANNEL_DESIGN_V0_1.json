@@ -1,0 +1,40 @@
+{
+  "schema": "PHASENAV_MAS_SOURCE_FAMILY_CHANNEL_DESIGN_PROVENANCE_V0_1",
+  "status": "CANDIDATE",
+  "active_working": true,
+  "default_enabled": false,
+  "consumer_contract": "MAS_SOURCE_FAMILY_CHANNEL_DESIGN_V0_1",
+  "upstream": {
+    "repository": "AdrianLipa90/GREMLIN",
+    "branch": "integrate/source-family-channel-design-v0.1",
+    "pull_request": "https://github.com/AdrianLipa90/GREMLIN/pull/93",
+    "commit": "812b992e587b9262beef84e731fadce8ef37cdef",
+    "schema": "GREMLIN_SOURCE_FAMILY_CHANNEL_DESIGN_V0_1",
+    "workflow": "GREMLIN Repository Fail-Loud Audit v0.1",
+    "workflow_run_id": 35487140000,
+    "workflow_result": "SUCCESS",
+    "repository_tests": "1473 passed, 1 skipped",
+    "wheel_build": "PASS",
+    "out_of_tree_smoke": "PASS"
+  },
+  "parent_source_family_gate": {
+    "repository": "AdrianLipa90/PhaseNav-MAS-Upgrade",
+    "branch": "integrate/source-family-signature-identifiability-v0.1",
+    "pull_request": "https://github.com/AdrianLipa90/PhaseNav-MAS-Upgrade/pull/12",
+    "commit": "f1a7d9ec78c24ef3da56979fbb0a260e9bd9ffd2",
+    "workflow_run_id": 35486688636,
+    "workflow_result": "SUCCESS"
+  },
+  "allowed_use": [
+    "candidate measurement-channel geometry planning",
+    "nullspace-breaking channel routing",
+    "conditioning-improvement channel routing",
+    "request-for-independent-observables planning",
+    "candidate-to-candidate experimental design benchmarks"
+  ],
+  "forbidden_implicit_promotion": true,
+  "physical_source_selection_allowed": false,
+  "experimental_feasibility_assertion_allowed": false,
+  "canonical_MAS_behavior_changed": false,
+  "stage6_runtime_materialisation_required_for_execution": true
+}
