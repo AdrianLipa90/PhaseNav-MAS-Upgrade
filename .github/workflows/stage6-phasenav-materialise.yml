@@ -1,0 +1,119 @@
+name: Stage 6 PhaseNav materialisation
+
+on:
+  push:
+    branches:
+      - release/mas-v0.1.0-stage5-pass
+  pull_request:
+    branches:
+      - release/mas-v0.1.0-stage5-pass
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stage6-phasenav-materialisation
+  cancel-in-progress: false
+
+jobs:
+  materialise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify and materialise PhaseNav source tree
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PAYLOAD_REF: ${{ github.sha }}
+          TARGET_BRANCH: release/mas-v0.1.0-stage5-pass
+          BASE_COMMIT: 1495a50a6f8b0ecd8e6da0016f0211c75320fce0
+          EXPECTED_ARCHIVE_SHA256: a7ea7e784aff262c7caea6064369f7eeb9d61111e6d651677b7a824ff84a244f
+          EXPECTED_TREE_SHA1: 65dc82776b5db4856492c6908ecfc1b1f5fc9368
+        run: |
+          import base64
+          import hashlib
+          import io
+          import json
+          import os
+          import pathlib
+          import tarfile
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          token = os.environ['GH_TOKEN']
+          repository = os.environ['REPOSITORY']
+          payload_ref = os.environ['PAYLOAD_REF']
+          target_branch = os.environ['TARGET_BRANCH']
+          base_commit = os.environ['BASE_COMMIT']
+          expected_archive = os.environ['EXPECTED_ARCHIVE_SHA256']
+          expected_tree = os.environ['EXPECTED_TREE_SHA1']
+          api_root = 'https://api.github.com/repos/' + repository
+
+          def api(method, path, body=None):
+              data = None if body is None else json.dumps(body).encode('utf-8')
+              request = urllib.request.Request(api_root + path, data=data, method=method, headers={
+                  'Authorization': 'Bearer ' + token,
+                  'Accept': 'application/vnd.github+json',
+                  'X-GitHub-Api-Version': '2022-11-28',
+                  'User-Agent': 'PhaseNav-Stage6-Materialiser',
+              })
+              try:
+                  with urllib.request.urlopen(request, timeout=90) as response:
+                      raw = response.read()
+              except urllib.error.HTTPError as exc:
+                  detail = exc.read().decode('utf-8', errors='replace')
+                  raise RuntimeError(f'{method} {path}: {exc.code} {detail}') from exc
+              return None if not raw else json.loads(raw.decode('utf-8'))
+
+          payload_path = urllib.parse.quote('.stage6-phasenav/payload.b64', safe='/')
+          payload_record = api('GET', f'/contents/{payload_path}?ref={payload_ref}')
+          payload_text = base64.b64decode(payload_record['content']).decode('ascii').strip()
+          archive = base64.b64decode(payload_text, validate=True)
+          archive_hash = hashlib.sha256(archive).hexdigest()
+          if archive_hash != expected_archive:
+              raise RuntimeError(f'archive SHA-256 mismatch: {archive_hash}')
+
+          files = []
+          with tarfile.open(fileobj=io.BytesIO(archive), mode='r:xz') as source:
+              for member in source.getmembers():
+                  path = pathlib.PurePosixPath(member.name)
+                  if path.is_absolute() or '..' in path.parts or member.issym() or member.islnk():
+                      raise RuntimeError('unsafe archive member: ' + member.name)
+                  if member.isdir():
+                      continue
+                  if not member.isfile():
+                      raise RuntimeError('unsupported archive member: ' + member.name)
+                  stream = source.extractfile(member)
+                  if stream is None:
+                      raise RuntimeError('unreadable archive member: ' + member.name)
+                  files.append((path.as_posix(), stream.read()))
+
+          files.sort(key=lambda item: item[0])
+          if len(files) != 372 or len({path for path, _ in files}) != 372:
+              raise RuntimeError(f'file-set mismatch: {len(files)}')
+
+          entries = []
+          for path, raw in files:
+              blob = api('POST', '/git/blobs', {
+                  'content': base64.b64encode(raw).decode('ascii'),
+                  'encoding': 'base64',
+              })
+              entries.append({'path': path, 'mode': '100644', 'type': 'blob', 'sha': blob['sha']})
+
+          tree = api('POST', '/git/trees', {'tree': entries})
+          if tree['sha'] != expected_tree:
+              raise RuntimeError(f"tree SHA-1 mismatch: {tree['sha']}")
+
+          commit = api('POST', '/git/commits', {
+              'message': 'feat(stage6): materialise verified PhaseNav MAS v0.1.0 candidate',
+              'tree': tree['sha'],
+              'parents': [base_commit],
+          })
+          api('PATCH', '/git/refs/heads/' + target_branch, {'sha': commit['sha'], 'force': True})
+          print(json.dumps({
+              'status': 'PASS', 'commit': commit['sha'], 'parent': base_commit,
+              'tree': tree['sha'], 'files': len(files), 'archive_sha256': archive_hash,
+              'branch': target_branch,
+          }, sort_keys=True))
