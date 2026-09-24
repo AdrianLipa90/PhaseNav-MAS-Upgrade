@@ -1,0 +1,24 @@
+{
+  "schema": "LOSSLESS_BRANCH_MERGE_MANIFEST_V1",
+  "repository": "AdrianLipa90/PhaseNav-MAS-Upgrade",
+  "target_branch": "main",
+  "source_branch": "candidate/600cell-working-layer-v0.1-20260911",
+  "source_head_sha": "00a2c9fa6074e702125b4aef8bc7fe5767c3fef9",
+  "merge_base_sha": "6792f5ae0d7861fc3ed752ff61d5915e0290979f",
+  "target_parent_sha": "0176624e19f7a01583bd95742144b1989dc3d2e3",
+  "policy": "APPLY_BRANCH_ONLY_KEEP_TARGET_ON_CONFLICT_ARCHIVE_BRANCH_NEVER_DELETE_TARGET",
+  "applied_paths": [],
+  "conflicts": [
+    {
+      "path": ".github/workflows/candidate-promotion-geometry-v01.yml",
+      "archive_path": ".merge-preservation/candidate__600cell-working-layer-v0.1-20260911/.github/workflows/candidate-promotion-geometry-v01.yml",
+      "action": "kept_target_archived_branch"
+    },
+    {
+      "path": "provenance/PHASENAV_MAS_600CELL_CANDIDATE_DEPENDENCY_V0_1.json",
+      "archive_path": ".merge-preservation/candidate__600cell-working-layer-v0.1-20260911/provenance/PHASENAV_MAS_600CELL_CANDIDATE_DEPENDENCY_V0_1.json",
+      "action": "kept_target_archived_branch"
+    }
+  ],
+  "deletion_intents_preserved_without_deletion": []
+}
