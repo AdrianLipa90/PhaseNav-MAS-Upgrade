@@ -1,0 +1,38 @@
+name: Candidate carrier hierarchy consumer v0.2
+
+on:
+  push:
+    branches:
+      - candidate/600cell-working-layer-v0.1-20260911-v02
+    paths:
+      - 'candidate_contracts/phasenav_carrier_hierarchy_v02.json'
+      - '.github/workflows/candidate-carrier-hierarchy-consumer-v02.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consumer-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate MAS consumer contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('candidate_contracts/phasenav_carrier_hierarchy_v02.json')
+          d = json.loads(p.read_text())
+          assert d['contract_id'] == 'PHASENAV_CARRIER_HIERARCHY_V0_2'
+          assert d['status'] == 'CANDIDATE_ONLY'
+          assert d['execution_owner'] == 'PhaseNav-Natural-Coding-System'
+          assert d['supported_qubits'] == [1, 2, 3, 4]
+          assert d['candidate_ceiling_qubits'] == 4
+          assert d['runtime_default'] is False
+          assert d['canon_write_authority'] is False
+          assert d['physical_binding'] == 'OPEN'
+          assert d['physical_ion_binding'] == 'OPEN'
+          assert 'not a claim of a realised 32-ion physical device' in d['naming_note']
+          assert 'fail_closed_above_4q' in d['required_checks']
+          PY

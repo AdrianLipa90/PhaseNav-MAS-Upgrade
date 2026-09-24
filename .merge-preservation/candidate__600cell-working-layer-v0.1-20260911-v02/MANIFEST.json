@@ -1,0 +1,19 @@
+{
+  "schema": "LOSSLESS_BRANCH_MERGE_MANIFEST_V1",
+  "repository": "AdrianLipa90/PhaseNav-MAS-Upgrade",
+  "target_branch": "main",
+  "source_branch": "candidate/600cell-working-layer-v0.1-20260911-v02",
+  "source_head_sha": "2fd49b953105cde1c27c3904b99daa88180437ec",
+  "merge_base_sha": "0d96e8318861748cee9d7c471b957e0aa942b08d",
+  "target_parent_sha": "facfbc82d0cffbcbbd8bdf15640dcdb2d7b9aedf",
+  "policy": "APPLY_BRANCH_ONLY_KEEP_TARGET_ON_CONFLICT_ARCHIVE_BRANCH_NEVER_DELETE_TARGET",
+  "applied_paths": [],
+  "conflicts": [
+    {
+      "path": ".github/workflows/candidate-carrier-hierarchy-consumer-v02.yml",
+      "archive_path": ".merge-preservation/candidate__600cell-working-layer-v0.1-20260911-v02/.github/workflows/candidate-carrier-hierarchy-consumer-v02.yml",
+      "action": "kept_target_archived_branch"
+    }
+  ],
+  "deletion_intents_preserved_without_deletion": []
+}
