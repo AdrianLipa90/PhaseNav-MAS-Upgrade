@@ -1,0 +1,170 @@
+{
+  "schema": "LOSSLESS_BRANCH_MERGE_MANIFEST_V1",
+  "repository": "AdrianLipa90/PhaseNav-MAS-Upgrade",
+  "target_branch": "main",
+  "source_branch": "tmp/blob-probe-ed13",
+  "source_head_sha": "6b71457f7d4ec9f609baba8b9d015fc160611f58",
+  "merge_base_sha": "0a286973734c2f20b6e2d12aa82d68edebfc2a74",
+  "target_parent_sha": "f146e411ea80b4293e71dc074430d53db47cc2eb",
+  "policy": "APPLY_BRANCH_ONLY_KEEP_TARGET_ON_CONFLICT_ARCHIVE_BRANCH_NEVER_DELETE_TARGET",
+  "applied_paths": [
+    ".github/workflows/probe-unreachable-blob.yml",
+    "probe/TRIGGER",
+    "probe/payload.xz.b64"
+  ],
+  "conflicts": [],
+  "deletion_intents_preserved_without_deletion": [
+    {
+      "path": ".github/workflows/stage6-exact-import.yml",
+      "action": "kept_target"
+    },
+    {
+      "path": ".gitignore",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS.md",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/README.md",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/agent.yaml",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/policies/commit-policy.yaml",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/policies/language-separation.yaml",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/policies/provenance.yaml",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/policies/stage-gate.yaml",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/quarantine/README.md",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0005.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0006.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0007.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0008.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0009.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0010.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0011.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0012.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0013.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0014.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0015.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0016.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0017.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0018.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0019.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0020.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0021.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0022.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0023.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0024.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0025.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0026.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0027.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0028.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0029.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "AGENTS/receipts/MAS-A-0030.receipt.json",
+      "action": "kept_target"
+    },
+    {
+      "path": "DELIVERY/PHASENAV_MAS_STAGE6_DELIVERY_RECEIPT.md",
+      "action": "kept_target"
+    },
+    {
+      "path": "provenance/STAGE6_IMPORT_STATUS.md",
+      "action": "kept_target"
+    }
+  ]
+}
